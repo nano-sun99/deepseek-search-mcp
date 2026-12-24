@@ -66,7 +66,7 @@ claude mcp add --scope user websearch -- python3 /path/to/deepseek-search-mcp/se
 }
 ```
 
-可选：在 `~/.claude.json` 的 `mcpServers.websearch` 里加 `"alwaysLoad": true`，避免被工具搜索延迟加载。
+> 注意：不要给这个 server 加 `"alwaysLoad": true`。在开启工具搜索（tool search）的长会话里，`alwaysLoad` 工具在上下文压缩后可能出现「提示已可用但实际不在工具表」的情况，导致模型无法调用；保持默认延迟加载，由 ToolSearch 按需加载即可。
 
 ## 接入其他 MCP 客户端
 
